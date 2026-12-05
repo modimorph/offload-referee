@@ -1,0 +1,923 @@
+{
+ "schema": "oref.manifest/v1",
+ "freeze_id": "oref.fixture.demo",
+ "frozen_utc": "2026-12-05T11:00:00Z",
+ "hardware": {
+  "gpu": "RTX 4090 24 GB",
+  "ram_gib": 128,
+  "cpu": "i9-14900K"
+ },
+ "rows": [
+  {
+   "schema": "oref.row/v1",
+   "row_id": "fx.dense8b.q4.ctx4k",
+   "family": "fxa",
+   "provider": "FixLab",
+   "model": "Fix-8B",
+   "hf_repo": null,
+   "gguf_file": "C:\\models\\gguf\\Fix-8B-Q4_K_M.gguf",
+   "gguf_sha256": null,
+   "file_bytes": 4480000000,
+   "quant": "Q4_K_M",
+   "params_b": 8.0,
+   "active_params_b": null,
+   "is_moe": false,
+   "regime": "dense",
+   "engine": {
+    "name": "llama.cpp",
+    "version": "b12977",
+    "commit": null
+   },
+   "flags": {
+    "n_gpu_layers": 99,
+    "n_cpu_moe": null,
+    "moe_cache_mib": null,
+    "ctx": 4096,
+    "batch": 2048,
+    "ubatch": 512,
+    "flash_attn": true,
+    "threads": 16,
+    "extra": []
+   },
+   "metrics": [
+    "tg128",
+    "pp512"
+   ],
+   "split": "calibration",
+   "llmfit_name": "FixLab/Fix-8B"
+  },
+  {
+   "schema": "oref.row/v1",
+   "row_id": "fx.dense8b.q4.ctx32k",
+   "family": "fxa",
+   "provider": "FixLab",
+   "model": "Fix-8B",
+   "hf_repo": null,
+   "gguf_file": "C:\\models\\gguf\\Fix-8B-Q4_K_M.gguf",
+   "gguf_sha256": null,
+   "file_bytes": 4480000000,
+   "quant": "Q4_K_M",
+   "params_b": 8.0,
+   "active_params_b": null,
+   "is_moe": false,
+   "regime": "dense",
+   "engine": {
+    "name": "llama.cpp",
+    "version": "b12977",
+    "commit": null
+   },
+   "flags": {
+    "n_gpu_layers": 99,
+    "n_cpu_moe": null,
+    "moe_cache_mib": null,
+    "ctx": 32768,
+    "batch": 2048,
+    "ubatch": 512,
+    "flash_attn": true,
+    "threads": 16,
+    "extra": [
+     "-d",
+     "32128"
+    ]
+   },
+   "metrics": [
+    "tg128",
+    "pp512"
+   ],
+   "split": "held_out",
+   "llmfit_name": "FixLab/Fix-8B"
+  },
+  {
+   "schema": "oref.row/v1",
+   "row_id": "fx.moe30b.q4.ncmoe10.ctx4k",
+   "family": "fxb",
+   "provider": "FixMoE",
+   "model": "FixMoE-30B-A3B",
+   "hf_repo": null,
+   "gguf_file": "C:\\models\\gguf\\FixMoE-30B-A3B-Q4_K_M.gguf",
+   "gguf_sha256": null,
+   "file_bytes": 16800000000,
+   "quant": "Q4_K_M",
+   "params_b": 30.0,
+   "active_params_b": 3.0,
+   "is_moe": true,
+   "regime": "static_offload",
+   "engine": {
+    "name": "llama.cpp",
+    "version": "b12977",
+    "commit": null
+   },
+   "flags": {
+    "n_gpu_layers": 99,
+    "n_cpu_moe": 10,
+    "moe_cache_mib": null,
+    "ctx": 4096,
+    "batch": 2048,
+    "ubatch": 512,
+    "flash_attn": true,
+    "threads": 16,
+    "extra": []
+   },
+   "metrics": [
+    "tg128",
+    "pp512"
+   ],
+   "split": "held_out",
+   "llmfit_name": "FixMoE/FixMoE-30B-A3B"
+  },
+  {
+   "schema": "oref.row/v1",
+   "row_id": "fx.moe30b.q4.ncmoe20.ctx4k",
+   "family": "fxb",
+   "provider": "FixMoE",
+   "model": "FixMoE-30B-A3B",
+   "hf_repo": null,
+   "gguf_file": "C:\\models\\gguf\\FixMoE-30B-A3B-Q4_K_M.gguf",
+   "gguf_sha256": null,
+   "file_bytes": 16800000000,
+   "quant": "Q4_K_M",
+   "params_b": 30.0,
+   "active_params_b": 3.0,
+   "is_moe": true,
+   "regime": "static_offload",
+   "engine": {
+    "name": "llama.cpp",
+    "version": "b12977",
+    "commit": null
+   },
+   "flags": {
+    "n_gpu_layers": 99,
+    "n_cpu_moe": 20,
+    "moe_cache_mib": null,
+    "ctx": 4096,
+    "batch": 2048,
+    "ubatch": 512,
+    "flash_attn": true,
+    "threads": 16,
+    "extra": []
+   },
+   "metrics": [
+    "tg128",
+    "pp512"
+   ],
+   "split": "held_out",
+   "llmfit_name": "FixMoE/FixMoE-30B-A3B"
+  },
+  {
+   "schema": "oref.row/v1",
+   "row_id": "fx.moe30b.q4.ncmoe30.ctx4k",
+   "family": "fxb",
+   "provider": "FixMoE",
+   "model": "FixMoE-30B-A3B",
+   "hf_repo": null,
+   "gguf_file": "C:\\models\\gguf\\FixMoE-30B-A3B-Q4_K_M.gguf",
+   "gguf_sha256": null,
+   "file_bytes": 16800000000,
+   "quant": "Q4_K_M",
+   "params_b": 30.0,
+   "active_params_b": 3.0,
+   "is_moe": true,
+   "regime": "static_offload",
+   "engine": {
+    "name": "llama.cpp",
+    "version": "b12977",
+    "commit": null
+   },
+   "flags": {
+    "n_gpu_layers": 99,
+    "n_cpu_moe": 30,
+    "moe_cache_mib": null,
+    "ctx": 4096,
+    "batch": 2048,
+    "ubatch": 512,
+    "flash_attn": true,
+    "threads": 16,
+    "extra": []
+   },
+   "metrics": [
+    "tg128",
+    "pp512"
+   ],
+   "split": "held_out",
+   "llmfit_name": "FixMoE/FixMoE-30B-A3B"
+  },
+  {
+   "schema": "oref.row/v1",
+   "row_id": "fx.moe30b.q4.cache8g.ctx4k",
+   "family": "fxb",
+   "provider": "FixMoE",
+   "model": "FixMoE-30B-A3B",
+   "hf_repo": null,
+   "gguf_file": "C:\\models\\gguf\\FixMoE-30B-A3B-Q4_K_M.gguf",
+   "gguf_sha256": null,
+   "file_bytes": 16800000000,
+   "quant": "Q4_K_M",
+   "params_b": 30.0,
+   "active_params_b": 3.0,
+   "is_moe": true,
+   "regime": "moe_cache",
+   "engine": {
+    "name": "llama.cpp",
+    "version": "b12977",
+    "commit": null
+   },
+   "flags": {
+    "n_gpu_layers": 99,
+    "n_cpu_moe": null,
+    "moe_cache_mib": 8192,
+    "ctx": 4096,
+    "batch": 2048,
+    "ubatch": 512,
+    "flash_attn": true,
+    "threads": 16,
+    "extra": []
+   },
+   "metrics": [
+    "tg128",
+    "pp512"
+   ],
+   "split": "held_out",
+   "llmfit_name": "FixMoE/FixMoE-30B-A3B"
+  },
+  {
+   "schema": "oref.row/v1",
+   "row_id": "fx.moe120b.q4.ncmoe40.ctx4k",
+   "family": "fxc",
+   "provider": "BigMoE",
+   "model": "BigMoE-120B-A5B",
+   "hf_repo": null,
+   "gguf_file": "C:\\models\\gguf\\BigMoE-120B-A5B-Q4_K_M.gguf",
+   "gguf_sha256": null,
+   "file_bytes": 67200000000,
+   "quant": "Q4_K_M",
+   "params_b": 120.0,
+   "active_params_b": 5.0,
+   "is_moe": true,
+   "regime": "static_offload",
+   "engine": {
+    "name": "llama.cpp",
+    "version": "b12977",
+    "commit": null
+   },
+   "flags": {
+    "n_gpu_layers": 99,
+    "n_cpu_moe": 40,
+    "moe_cache_mib": null,
+    "ctx": 4096,
+    "batch": 2048,
+    "ubatch": 512,
+    "flash_attn": true,
+    "threads": 16,
+    "extra": []
+   },
+   "metrics": [
+    "tg128",
+    "pp512"
+   ],
+   "split": "held_out",
+   "llmfit_name": "BigMoE/BigMoE-120B-A5B"
+  },
+  {
+   "schema": "oref.row/v1",
+   "row_id": "fx.moe120b.q4.cache16g.ctx4k",
+   "family": "fxc",
+   "provider": "BigMoE",
+   "model": "BigMoE-120B-A5B",
+   "hf_repo": null,
+   "gguf_file": "C:\\models\\gguf\\BigMoE-120B-A5B-Q4_K_M.gguf",
+   "gguf_sha256": null,
+   "file_bytes": 67200000000,
+   "quant": "Q4_K_M",
+   "params_b": 120.0,
+   "active_params_b": 5.0,
+   "is_moe": true,
+   "regime": "moe_cache",
+   "engine": {
+    "name": "llama.cpp",
+    "version": "b12977",
+    "commit": null
+   },
+   "flags": {
+    "n_gpu_layers": 99,
+    "n_cpu_moe": null,
+    "moe_cache_mib": 16384,
+    "ctx": 4096,
+    "batch": 2048,
+    "ubatch": 512,
+    "flash_attn": true,
+    "threads": 16,
+    "extra": []
+   },
+   "metrics": [
+    "tg128",
+    "pp512"
+   ],
+   "split": "held_out",
+   "llmfit_name": "BigMoE/BigMoE-120B-A5B"
+  }
+ ],
+ "predictions": [
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.dense8b.q4.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 120.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.dense8b.q4.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 2400.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.dense8b.q4.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 118.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.dense8b.q4.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 2360.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.dense8b.q4.ctx32k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 110.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.dense8b.q4.ctx32k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 2200.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.dense8b.q4.ctx32k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 104.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.dense8b.q4.ctx32k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 2080.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe10.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 60.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe10.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 1200.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe10.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 50.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe10.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 1000.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe20.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 60.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe20.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 1200.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe20.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 44.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe20.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 880.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe30.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 60.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe30.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 1200.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe30.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 40.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.ncmoe30.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 800.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.cache8g.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 60.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.cache8g.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 1200.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.cache8g.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 52.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe30b.q4.cache8g.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 1040.0,
+   "label": "estimated",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe120b.q4.ncmoe40.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 25.0,
+   "label": "measured_community",
+   "excluded_from_headline": true,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe120b.q4.ncmoe40.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 500.0,
+   "label": "measured_community",
+   "excluded_from_headline": true,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe120b.q4.ncmoe40.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 15.0,
+   "label": "measured_community",
+   "excluded_from_headline": true,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe120b.q4.ncmoe40.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": 300.0,
+   "label": "measured_community",
+   "excluded_from_headline": true,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe120b.q4.cache16g.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": null,
+   "label": "unsupported",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe120b.q4.cache16g.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.20",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": null,
+   "label": "unsupported",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.20 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe120b.q4.cache16g.ctx4k",
+   "metric": "tg128",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": null,
+   "label": "unsupported",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  },
+  {
+   "schema": "oref.prediction/v1",
+   "row_id": "fx.moe120b.q4.cache16g.ctx4k",
+   "metric": "pp512",
+   "predictor": {
+    "name": "llmfit",
+    "version": "1.1.22",
+    "mode": "as_shipped"
+   },
+   "value_tok_s": null,
+   "label": "unsupported",
+   "excluded_from_headline": false,
+   "command": "llmfit-1.1.22 info <model> --json",
+   "raw_sha256": null,
+   "assumed_quant": "Q4_K_M",
+   "note": null
+  }
+ ],
+ "bar": {
+  "statistic": "mdape",
+  "checks": [
+   {
+    "id": "large_error.as_shipped.v1.1.20.offload",
+    "predictor_mode": "as_shipped",
+    "predictor_version": "1.1.20",
+    "metric": "tg128",
+    "regimes": [
+     "static_offload",
+     "moe_cache"
+    ],
+    "split": "held_out",
+    "headline_only": true,
+    "op": ">",
+    "threshold_pct": 30.0,
+    "min_n": 3,
+    "meaning": "as-shipped offload MdAPE over 30 % = large error"
+   },
+   {
+    "id": "fits_15.as_shipped.v1.1.22.offload",
+    "predictor_mode": "as_shipped",
+    "predictor_version": "1.1.22",
+    "metric": "tg128",
+    "regimes": [
+     "static_offload",
+     "moe_cache"
+    ],
+    "split": "held_out",
+    "headline_only": true,
+    "op": "<=",
+    "threshold_pct": 15.0,
+    "min_n": 3,
+    "meaning": "within 15 %"
+   },
+   {
+    "id": "dense.as_shipped.v1.1.20",
+    "predictor_mode": "as_shipped",
+    "predictor_version": "1.1.20",
+    "metric": "tg128",
+    "regimes": [
+     "dense"
+    ],
+    "split": "held_out",
+    "headline_only": true,
+    "op": "<=",
+    "threshold_pct": 30.0,
+    "min_n": 3,
+    "meaning": "needs 3 rows; the fixture has 1, so undecided"
+   }
+  ],
+  "routes": {
+   "A": "as-shipped offload MdAPE > 30 % and calibrated > 20 %: build your own predictor",
+   "B": "calibrated within 15 %: no own predictor",
+   "C": "offload fine, cache rows off by > 30 %: model the cache separately"
+  },
+  "text": "Fixture bar, not a real freeze."
+ }
+}

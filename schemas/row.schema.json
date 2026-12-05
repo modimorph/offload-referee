@@ -1,0 +1,240 @@
+{
+  "$id": "oref.row/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "regime": {
+            "const": "static_offload"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "flags": {
+            "properties": {
+              "n_cpu_moe": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "n_cpu_moe"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "regime": {
+            "const": "moe_cache"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "flags": {
+            "properties": {
+              "moe_cache_mib": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "moe_cache_mib"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "active_params_b": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "engine": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "family": {
+      "type": "string"
+    },
+    "file_bytes": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "flags": {
+      "additionalProperties": false,
+      "properties": {
+        "batch": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ctx": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "extra": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "flash_attn": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "moe_cache_mib": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "n_cpu_moe": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "n_gpu_layers": {
+          "type": "integer"
+        },
+        "threads": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ubatch": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "ctx",
+        "n_gpu_layers"
+      ],
+      "type": "object"
+    },
+    "gguf_file": {
+      "type": "string"
+    },
+    "gguf_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hf_repo": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "is_moe": {
+      "type": "boolean"
+    },
+    "llmfit_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "metrics": {
+      "items": {
+        "enum": [
+          "tg128",
+          "pp512"
+        ]
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "model": {
+      "type": "string"
+    },
+    "params_b": {
+      "type": "number"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "quant": {
+      "type": "string"
+    },
+    "regime": {
+      "enum": [
+        "dense",
+        "static_offload",
+        "moe_cache"
+      ]
+    },
+    "row_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema": {
+      "const": "oref.row/v1"
+    },
+    "split": {
+      "enum": [
+        "calibration",
+        "held_out"
+      ]
+    }
+  },
+  "required": [
+    "engine",
+    "family",
+    "file_bytes",
+    "flags",
+    "gguf_file",
+    "is_moe",
+    "metrics",
+    "model",
+    "params_b",
+    "provider",
+    "quant",
+    "regime",
+    "row_id",
+    "schema",
+    "split"
+  ],
+  "title": "oref.row/v1",
+  "type": "object"
+}

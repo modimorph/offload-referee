@@ -1,0 +1,67 @@
+{
+  "schema": "oref.candidates/v1",
+  "model": "Fix-8B.gguf",
+  "header_sha256": "a5f7692fe56aef849db5a6e3b946c6e9988a719c9d12345fc25916c0ff55c237",
+  "predictor": "offload_budget@1",
+  "synthetic_inputs": "SYNTHETIC INPUTS: this is the bundled fixture model, not a real GGUF. Its predicted speeds are not real and only show the output format.",
+  "validated_accuracy": "Accuracy is not validated for your hardware. The bundled coefficients were fitted on one RTX 4090 host. Freeze these predictions and measure them with oref measure to check them.",
+  "cache_validation": "Cache-regime (moe_cache / --moe-cache-mib) predictions are NOT validated. The bundled predictors have no reliable cache term. Treat these rows as a rough ordering only and measure them.",
+  "mmap_evidence": "mmap off (-lm none) can speed up prompt processing when experts sit in RAM; decode is usually unchanged. Measure it on your host.",
+  "candidates": [
+    {
+      "rank": 1,
+      "regime": "dense",
+      "flags": [
+        "-ngl",
+        "99",
+        "--n-cpu-moe",
+        "0",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-t",
+        "24",
+        "-fa",
+        "1",
+        "-d",
+        "4096"
+      ],
+      "predicted": {
+        "tg128": 32358.50498771351,
+        "pp512": 2293781.4518302847
+      },
+      "predicted_resident_bytes": 151584.0,
+      "measured": []
+    },
+    {
+      "rank": 2,
+      "regime": "dense",
+      "flags": [
+        "-ngl",
+        "99",
+        "--n-cpu-moe",
+        "0",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-t",
+        "24",
+        "-fa",
+        "1",
+        "-d",
+        "4096",
+        "-lm",
+        "none"
+      ],
+      "predicted": {
+        "tg128": 32358.50498771351,
+        "pp512": 2293781.4518302847
+      },
+      "predicted_resident_bytes": 151584.0,
+      "measured": [],
+      "evidence": "mmap off (-lm none) can speed up prompt processing when experts sit in RAM; decode is usually unchanged. Measure it on your host."
+    }
+  ]
+}

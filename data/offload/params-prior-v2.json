@@ -1,0 +1,40 @@
+{
+ "cache_alpha": 1.0,
+ "card": {
+  "cpu_expert_gb_s": 35.0,
+  "pcie_pageable_large_gb_s": 6.564,
+  "pcie_pageable_small_gb_s": 7.15,
+  "pcie_pinned_gb_s": 12.536,
+  "peak_tflops": 165.2,
+  "ram_read_gb_s": 54.087,
+  "source": "vram 1008 GB/s and 165.2 TFLOP/s BF16 dense: NVIDIA Ada whitepaper; ram, pcie: measured on the reference host (Windows 11); capacity 24564 MiB; reserved: prior",
+  "vram_capacity_bytes": 25757220864.0,
+  "vram_gb_s": 1008.0,
+  "vram_reserved_bytes": 1500000000.0
+ },
+ "decode": {
+  "conv_layer_s": 0.0,
+  "cpu_expert": 1.0,
+  "gpu_layer_s": 0.0,
+  "moe_layer_s": 0.0,
+  "pcie": 1.0,
+  "ram": 1.0,
+  "recurrent_layer_s": 0.0,
+  "sync_s": 0.0,
+  "vram": 1.0
+ },
+ "fitted_on": [],
+ "notes": [
+  "pure roofline v2: tiers at measured or spec bandwidth, CPU experts at the measured CPU-expert tier, no fitted term",
+  "card.cpu_expert_gb_s: fit of 1/tg against CPU expert bytes in a decode sweep on the reference host; a card without this tier keeps the params value"
+ ],
+ "prefill": {
+  "expert_gemm_s": 0.0,
+  "flops": 1.0,
+  "layer_s": 0.0,
+  "upload": 1.0,
+  "upload_dense": 1.0
+ },
+ "schema": "oref.offload_params/v1",
+ "version": "0.2.0-prior"
+}

@@ -1,0 +1,314 @@
+{
+ "arch": "phi3",
+ "full_attention_interval": null,
+ "globals": {
+  "other_bytes": 384,
+  "output_bytes": 12288,
+  "output_params": 3072,
+  "token_embd_bytes": 504161280,
+  "token_embd_params": 614596608
+ },
+ "head_dim_k": 128,
+ "head_dim_v": 128,
+ "layers": [
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 58613760,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 65101824,
+   "dense_params": 100669440,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  }
+ ],
+ "model": "phi-4-mini",
+ "n_embd": 3072,
+ "n_expert": 0,
+ "n_expert_used": 0,
+ "n_head": 24,
+ "n_head_kv": [
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8
+ ],
+ "nextn_layers_dropped": 0,
+ "schema": "oref.geometry/v1",
+ "sliding_window": 262144,
+ "source_sha256": "4d305b2a611f91d65b317649493bba4f0998f0d6a3e09fbffdac1aee7d11da28"
+}

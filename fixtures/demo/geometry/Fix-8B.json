@@ -1,0 +1,35 @@
+{
+  "schema": "oref.geometry/v1",
+  "model": "Fix-8B",
+  "arch": "fixture",
+  "source_sha256": "a5f7692fe56aef849db5a6e3b946c6e9988a719c9d12345fc25916c0ff55c237",
+  "nextn_layers_dropped": 0,
+  "n_embd": 8,
+  "n_head": 1,
+  "n_head_kv": [
+    1
+  ],
+  "head_dim_k": 8,
+  "head_dim_v": 8,
+  "n_expert": 0,
+  "n_expert_used": 0,
+  "full_attention_interval": null,
+  "sliding_window": null,
+  "layers": [
+    {
+      "dense_bytes": 32,
+      "dense_params": 8,
+      "expert_bytes": 0,
+      "expert_params": 0,
+      "shexp_bytes": 0,
+      "shexp_params": 0
+    }
+  ],
+  "globals": {
+    "token_embd_bytes": 0,
+    "token_embd_params": 0,
+    "output_bytes": 0,
+    "output_params": 0,
+    "other_bytes": 0
+  }
+}

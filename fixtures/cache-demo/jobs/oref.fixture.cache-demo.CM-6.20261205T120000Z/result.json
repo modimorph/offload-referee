@@ -1,0 +1,27 @@
+{
+ "schema": "oref.queue_result/v1",
+ "job_id": "oref.fixture.cache-demo.CM-6.20261205T120000Z",
+ "row_id": "CM-6",
+ "freeze_id": "oref.fixture.cache-demo",
+ "freeze_sha": "bacf9c0afca471a08da6554a4b9ae3c7ee9ac20b69f55e3eeb1b3534a35ab40a",
+ "start_utc": "2026-12-05T12:15:00Z",
+ "end_utc": "2026-12-05T12:15:20Z",
+ "wall_s": 20.0,
+ "exit_code": 0,
+ "command": "python3 server_bench.py --reps 3 -- llama-server -m C:\\models\\gguf\\FixMoE-30B-A3B-Q4_K_M.gguf -ngl 99 -fa on -c 9216 -np 1 --n-cpu-moe 24 --moe-cache-mib 1024 --host 127.0.0.1 --port 8095 -t 24 --moe-cache-cpu-share 0.00",
+ "stderr_tail": "",
+ "gpu_name": "NVIDIA GeForce RTX 4090",
+ "gate": {
+  "contaminated": false,
+  "pre_gpu_util": 0,
+  "pre_mem_used_mib": 400
+ },
+ "vram": {
+  "shared_before_mib": 0.0,
+  "shared_after_mib": 0.0,
+  "shared_max_mib": 0.0,
+  "spill": false
+ },
+ "cpu_quiet": true,
+ "engine_sha256": "cd1ae1779a060d8269b4c4ff55323f722abe2ab9dde58a9b8d34a987fc897f72"
+}

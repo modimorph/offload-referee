@@ -1,0 +1,109 @@
+{
+ "schema": "oref.moe_cache_raw/v1",
+ "server_cmd": [
+  "llama-server",
+  "-m",
+  "C:\\models\\gguf\\FixMoE-30B-A3B-Q4_K_M.gguf",
+  "-ngl",
+  "99",
+  "-fa",
+  "on",
+  "-c",
+  "1024",
+  "-np",
+  "1",
+  "--n-cpu-moe",
+  "24",
+  "--moe-cache-mib",
+  "4096",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8095",
+  "-t",
+  "24",
+  "--moe-cache-cpu-share",
+  "0.50"
+ ],
+ "prompt_tokens": 512,
+ "n_predict": 128,
+ "load_s": 3.0,
+ "warmup": {
+  "wall_s": 7.432,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 512,
+   "prompt_ms": 2685.211,
+   "prompt_per_token_ms": 5.244552734375,
+   "prompt_per_second": 190.674,
+   "predicted_n": 128,
+   "predicted_ms": 4647.279,
+   "predicted_per_token_ms": 36.3068671875,
+   "predicted_per_second": 27.543
+  },
+  "tokens_predicted": 128
+ },
+ "runs": [
+  {
+   "wall_s": 5.888,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 512,
+    "prompt_ms": 974.255,
+    "prompt_per_token_ms": 1.902841796875,
+    "prompt_per_second": 525.53,
+    "predicted_n": 128,
+    "predicted_ms": 4813.659,
+    "predicted_per_token_ms": 37.6067109375,
+    "predicted_per_second": 26.591
+   },
+   "tokens_predicted": 128
+  },
+  {
+   "wall_s": 5.361,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 512,
+    "prompt_ms": 862.099,
+    "prompt_per_token_ms": 1.683787109375,
+    "prompt_per_second": 593.899,
+    "predicted_n": 128,
+    "predicted_ms": 4398.928,
+    "predicted_per_token_ms": 34.366625,
+    "predicted_per_second": 29.098
+   },
+   "tokens_predicted": 128
+  },
+  {
+   "wall_s": 5.722,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 512,
+    "prompt_ms": 902.351,
+    "prompt_per_token_ms": 1.762404296875,
+    "prompt_per_second": 567.407,
+    "predicted_n": 128,
+    "predicted_ms": 4719.764,
+    "predicted_per_token_ms": 36.87315625,
+    "predicted_per_second": 27.12
+   },
+   "tokens_predicted": 128
+  }
+ ],
+ "tg_ts": {
+  "samples": [
+   26.591,
+   29.098,
+   27.12
+  ],
+  "median": 27.12
+ },
+ "pp_ts": {
+  "samples": [
+   525.53,
+   593.899,
+   567.407
+  ],
+  "median": 567.407
+ }
+}

@@ -1,0 +1,602 @@
+{
+ "arch": "qwen35",
+ "full_attention_interval": 4,
+ "globals": {
+  "other_bytes": 0,
+  "output_bytes": 1042964480,
+  "output_params": 1271403520,
+  "token_embd_bytes": 715161600,
+  "token_embd_params": 1271398400
+ },
+ "head_dim_k": 256,
+ "head_dim_v": 256,
+ "layers": [
+  {
+   "dense_bytes": 224820096,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 218553216,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 222485376,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 248342528,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 232233856,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 236002176,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 248781696,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 220243968,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 218307456,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 211590016,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 218307456,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 216844288,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 215522176,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 205323136,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 189553536,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 204064768,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 214375296,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 218798976,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 210443136,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 229541888,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 231086976,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 219945856,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 251280256,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 234989568,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 248781696,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 271760256,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 248781696,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 222578688,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 264797056,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 210443136,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 219782016,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 239945728,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 223714176,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 216996736,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 246692736,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 221267968,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 231086976,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 252427136,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 231086976,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 234416128,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 263568256,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 242228096,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 242228096,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 254117888,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 210443136,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 209460096,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 242760576,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 209471488,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 234855296,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 252918656,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 244849536,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 243550208,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 265206656,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 257301376,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 257301376,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 250759168,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 279870336,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 279870336,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 291707776,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 294135808,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 275692416,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 263854976,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 268032896,
+   "dense_params": 383273184,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  },
+  {
+   "dense_bytes": 298313728,
+   "dense_params": 372255232,
+   "expert_bytes": 0,
+   "expert_params": 0,
+   "shexp_bytes": 0,
+   "shexp_params": 0
+  }
+ ],
+ "model": "qwen3.8-27b",
+ "n_embd": 5120,
+ "n_expert": 0,
+ "n_expert_used": 0,
+ "n_head": 24,
+ "n_head_kv": [
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "nextn_layers_dropped": 1,
+ "schema": "oref.geometry/v1",
+ "sliding_window": null,
+ "source_sha256": "30e4f56cc1a9898dd4d1c470eabf65757d1efbf73580fcf69085ffa7c09ad517"
+}

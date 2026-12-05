@@ -1,0 +1,20 @@
+{
+ "cpu_quiet": true,
+ "end_utc": "2026-12-05T12:00:40Z",
+ "exit_code": 0,
+ "freeze_id": "oref.fixture.demo",
+ "freeze_sha": "0fbde5b199bfb51b9aef231abbb4447da73dd97573edea59ff5c2775288bd967",
+ "gate": {
+  "pre_gpu_util": 0.0,
+  "pre_mem_used_mib": 410.0
+ },
+ "gpu_name": "NVIDIA GeForce RTX 4090",
+ "job_id": "oref.fixture.demo.fx.dense8b.q4.ctx4k.20261205T120000Z",
+ "row_id": "fx.dense8b.q4.ctx4k",
+ "start_utc": "2026-12-05T12:00:00Z",
+ "vram": {
+  "shared_after_mib": 0.0,
+  "shared_before_mib": 0.0
+ },
+ "wall_s": 40.0
+}

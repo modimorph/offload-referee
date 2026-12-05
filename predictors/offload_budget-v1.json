@@ -1,0 +1,56 @@
+{
+ "cache_alpha": 1.0,
+ "card": {
+  "pcie_pageable_large_gb_s": 6.564,
+  "pcie_pageable_small_gb_s": 7.15,
+  "pcie_pinned_gb_s": 12.536,
+  "peak_tflops": 165.2,
+  "ram_read_gb_s": 54.087,
+  "source": "vram 1008 GB/s and 165.2 TFLOP/s BF16 dense: NVIDIA Ada whitepaper; ram, pcie: measured on the reference host (Windows 11); capacity 24564 MiB; reserved: prior",
+  "vram_capacity_bytes": 25757220864.0,
+  "vram_gb_s": 1008.0,
+  "vram_reserved_bytes": 1500000000.0
+ },
+ "decode": {
+  "gpu_layer_s": 3.075924089736608e-05,
+  "moe_layer_s": 0.0,
+  "pcie": 1.0,
+  "ram": 1.2626550368275402,
+  "recurrent_layer_s": 1.430046268891728e-05,
+  "sync_s": 2.900165230077733e-05,
+  "vram": 1.0940443657584946
+ },
+ "fitted_on": [
+  "H2-03",
+  "H2-05",
+  "H2-09",
+  "S1-llama-3.1-8b-ngl16-d0",
+  "S1-qwen3.8-27b-ngl40-d0",
+  "S1-qwen3.8-27b-ngl56-d0",
+  "S1-qwen4-35b-a3b-ncmoe0-d4096",
+  "S1-qwen4-35b-a3b-ncmoe10-d16384",
+  "S1-qwen4-35b-a3b-ncmoe10-d4096",
+  "S1-qwen4-35b-a3b-ncmoe15-d0",
+  "S1-qwen4-35b-a3b-ncmoe15-d16384",
+  "S1-qwen4-35b-a3b-ncmoe15-d4096",
+  "S1-qwen4-35b-a3b-ncmoe20-d4096",
+  "S1-qwen4-35b-a3b-ncmoe41-d4096",
+  "S1-qwen4-35b-a3b-ncmoe5-d0",
+  "S1-qwen4-35b-a3b-ncmoe5-d16384",
+  "S1-qwen4-35b-a3b-ncmoe5-d4096"
+ ],
+ "notes": [
+  "MAP fit: relative time residual sigma 0.1, Gaussian prior around the pure roofline with scales {'vram': 0.5, 'gpu_layer_s': 5e-05, 'recurrent_layer_s': 5e-05, 'moe_layer_s': 5e-05, 'ram': 0.5, 'sync_s': 5e-05, 'pcie': 0.5, 'flops': 0.5, 'layer_s': 0.0002, 'expert_gemm_s': 5e-05, 'upload': 0.5, 'upload_dense': 0.5}",
+  "stage 1 (all coefficients): rows not starting with 'S1-'; stage 2 (hardware only: decode ('ram', 'sync_s', 'pcie'), prefill ('upload', 'upload_dense')) on 14 rows with per-model nuisance offsets that are fitted and discarded",
+  "measured file sha256 4c1c51028ec98219e1e11b2ad14be1001bf0f28dddc14a885d28cc4b03c74d12; rows file sha256 354df0472eca5245dbf258a63314478cd669ab4a73c7ae9fa821a878fb6a5430; prior sha256 204084fad95e069daf278154bdedbcb7fd355f3c5586ad4a943eb6ad37f7c871"
+ ],
+ "prefill": {
+  "expert_gemm_s": 0.0,
+  "flops": 0.8541985986940058,
+  "layer_s": 0.00022284342661873117,
+  "upload": 0.4173091433140542,
+  "upload_dense": 0.779807291719003
+ },
+ "schema": "oref.offload_params/v1",
+ "version": "0.1.0"
+}

@@ -1,0 +1,95 @@
+{
+  "$id": "oref.prediction/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assumed_quant": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "command": {
+      "type": "string"
+    },
+    "excluded_from_headline": {
+      "type": "boolean"
+    },
+    "label": {
+      "enum": [
+        "measured_local",
+        "measured_community",
+        "calibrated",
+        "estimated",
+        "unsupported"
+      ]
+    },
+    "metric": {
+      "enum": [
+        "tg128",
+        "pp512"
+      ]
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "predictor": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "raw_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "row_id": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "oref.prediction/v1"
+    },
+    "value_tok_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "command",
+    "excluded_from_headline",
+    "label",
+    "metric",
+    "predictor",
+    "row_id",
+    "schema",
+    "value_tok_s"
+  ],
+  "title": "oref.prediction/v1",
+  "type": "object"
+}

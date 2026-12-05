@@ -1,0 +1,165 @@
+{
+  "$id": "oref.score/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "checks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "holds": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "n": {
+            "type": "integer"
+          },
+          "op": {
+            "enum": [
+              ">",
+              ">=",
+              "<",
+              "<="
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "statistic_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold_pct": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "holds",
+          "id",
+          "n",
+          "op",
+          "reason",
+          "statistic_pct",
+          "threshold_pct"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "freeze_id": {
+      "type": "string"
+    },
+    "groups": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "enum": [
+              "measured_local",
+              "measured_community",
+              "calibrated",
+              "estimated",
+              "unsupported"
+            ]
+          },
+          "mdape_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "median_signed_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "metric": {
+            "enum": [
+              "tg128",
+              "pp512"
+            ]
+          },
+          "n": {
+            "type": "integer"
+          },
+          "p90_ape_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "predictor": {
+            "type": "string"
+          },
+          "regime": {
+            "enum": [
+              "dense",
+              "static_offload",
+              "moe_cache"
+            ]
+          },
+          "split": {
+            "enum": [
+              "calibration",
+              "held_out"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "mdape_pct",
+          "median_signed_pct",
+          "metric",
+          "n",
+          "p90_ape_pct",
+          "predictor",
+          "regime",
+          "split"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "n_results": {
+      "type": "integer"
+    },
+    "n_scored": {
+      "type": "integer"
+    },
+    "n_unscored": {
+      "type": "integer"
+    },
+    "schema": {
+      "const": "oref.score/v1"
+    },
+    "unscored_reasons": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "checks",
+    "freeze_id",
+    "groups",
+    "n_results",
+    "n_scored",
+    "n_unscored",
+    "schema",
+    "unscored_reasons"
+  ],
+  "title": "oref.score/v1",
+  "type": "object"
+}

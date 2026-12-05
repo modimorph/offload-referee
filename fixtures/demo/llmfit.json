@@ -1,0 +1,11 @@
+{
+  "models": [
+    {
+      "name": "FixLab/Fix-8B",
+      "estimated_tps": 120.0,
+      "prefill_tps": 2400.0,
+      "estimate_confidence": "estimated",
+      "best_quant": "Q4_K_M"
+    }
+  ]
+}

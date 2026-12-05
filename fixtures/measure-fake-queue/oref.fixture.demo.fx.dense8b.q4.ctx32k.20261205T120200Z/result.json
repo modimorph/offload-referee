@@ -1,0 +1,19 @@
+{
+ "end_utc": "2026-12-05T12:02:40Z",
+ "exit_code": 1,
+ "freeze_id": "oref.fixture.demo",
+ "gate": {
+  "pre_gpu_util": 0.0,
+  "pre_mem_used_mib": 410.0
+ },
+ "gpu_name": "NVIDIA GeForce RTX 4090",
+ "job_id": "oref.fixture.demo.fx.dense8b.q4.ctx32k.20261205T120200Z",
+ "row_id": "fx.dense8b.q4.ctx32k",
+ "start_utc": "2026-12-05T12:02:00Z",
+ "stderr_tail": "ggml_cuda_host_malloc: CUDA error: out of memory",
+ "vram": {
+  "shared_after_mib": 0.0,
+  "shared_before_mib": 0.0
+ },
+ "wall_s": 40.0
+}

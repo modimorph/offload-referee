@@ -1,0 +1,482 @@
+{
+  "$defs": {
+    "prediction": {
+      "additionalProperties": false,
+      "properties": {
+        "assumed_quant": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "command": {
+          "type": "string"
+        },
+        "excluded_from_headline": {
+          "type": "boolean"
+        },
+        "label": {
+          "enum": [
+            "measured_local",
+            "measured_community",
+            "calibrated",
+            "estimated",
+            "unsupported"
+          ]
+        },
+        "metric": {
+          "enum": [
+            "tg128",
+            "pp512"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "predictor": {
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "mode",
+            "name",
+            "version"
+          ],
+          "type": "object"
+        },
+        "raw_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "row_id": {
+          "type": "string"
+        },
+        "schema": {
+          "const": "oref.prediction/v1"
+        },
+        "value_tok_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "command",
+        "excluded_from_headline",
+        "label",
+        "metric",
+        "predictor",
+        "row_id",
+        "schema",
+        "value_tok_s"
+      ],
+      "type": "object"
+    },
+    "row": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "regime": {
+                "const": "static_offload"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "flags": {
+                "properties": {
+                  "n_cpu_moe": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "n_cpu_moe"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "regime": {
+                "const": "moe_cache"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "flags": {
+                "properties": {
+                  "moe_cache_mib": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "moe_cache_mib"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "active_params_b": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "engine": {
+          "additionalProperties": false,
+          "properties": {
+            "commit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "type": "object"
+        },
+        "family": {
+          "type": "string"
+        },
+        "file_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "flags": {
+          "additionalProperties": false,
+          "properties": {
+            "batch": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "ctx": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "extra": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "flash_attn": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "moe_cache_mib": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "n_cpu_moe": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "n_gpu_layers": {
+              "type": "integer"
+            },
+            "threads": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "ubatch": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "ctx",
+            "n_gpu_layers"
+          ],
+          "type": "object"
+        },
+        "gguf_file": {
+          "type": "string"
+        },
+        "gguf_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hf_repo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "is_moe": {
+          "type": "boolean"
+        },
+        "llmfit_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metrics": {
+          "items": {
+            "enum": [
+              "tg128",
+              "pp512"
+            ]
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "model": {
+          "type": "string"
+        },
+        "params_b": {
+          "type": "number"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "quant": {
+          "type": "string"
+        },
+        "regime": {
+          "enum": [
+            "dense",
+            "static_offload",
+            "moe_cache"
+          ]
+        },
+        "row_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "const": "oref.row/v1"
+        },
+        "split": {
+          "enum": [
+            "calibration",
+            "held_out"
+          ]
+        }
+      },
+      "required": [
+        "engine",
+        "family",
+        "file_bytes",
+        "flags",
+        "gguf_file",
+        "is_moe",
+        "metrics",
+        "model",
+        "params_b",
+        "provider",
+        "quant",
+        "regime",
+        "row_id",
+        "schema",
+        "split"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "oref.manifest/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "bar": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "headline_only": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "meaning": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "metric": {
+                "enum": [
+                  "tg128",
+                  "pp512"
+                ]
+              },
+              "min_n": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "op": {
+                "enum": [
+                  ">",
+                  ">=",
+                  "<",
+                  "<="
+                ]
+              },
+              "predictor_mode": {
+                "type": "string"
+              },
+              "predictor_version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "regimes": {
+                "items": {
+                  "enum": [
+                    "dense",
+                    "static_offload",
+                    "moe_cache"
+                  ]
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "split": {
+                "enum": [
+                  "calibration",
+                  "held_out"
+                ]
+              },
+              "threshold_pct": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "headline_only",
+              "id",
+              "metric",
+              "op",
+              "predictor_mode",
+              "regimes",
+              "split",
+              "threshold_pct"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "routes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "row_statistic": {
+          "type": "string"
+        },
+        "spill_rule": {
+          "type": "string"
+        },
+        "statistic": {
+          "const": "mdape"
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "checks",
+        "statistic"
+      ],
+      "type": "object"
+    },
+    "freeze_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "frozen_utc": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$",
+      "type": "string"
+    },
+    "predictions": {
+      "items": {
+        "$ref": "#/$defs/prediction"
+      },
+      "type": "array"
+    },
+    "rows": {
+      "items": {
+        "$ref": "#/$defs/row"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "oref.manifest/v1"
+    }
+  },
+  "required": [
+    "bar",
+    "freeze_id",
+    "frozen_utc",
+    "predictions",
+    "rows",
+    "schema"
+  ],
+  "title": "oref.manifest/v1",
+  "type": "object"
+}

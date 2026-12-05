@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["crates/oref-core", "crates/oref-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+sha2 = "=0.11.3"
+clap = { version = "=4.6.10", features = ["derive"] }
+oref-core = { path = "crates/oref-core" }

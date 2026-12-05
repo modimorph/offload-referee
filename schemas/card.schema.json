@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "oref.card/v1",
+  "$defs": {
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "measured",
+            "specification",
+            "reported",
+            "prior"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "date"
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "header_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "flags": {
+          "additionalProperties": false,
+          "properties": {
+            "batch": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "ctx": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "extra": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "flash_attn": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "moe_cache_mib": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "n_cpu_moe": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "n_gpu_layers": {
+              "type": "integer"
+            },
+            "threads": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "ubatch": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "ctx",
+            "n_gpu_layers"
+          ],
+          "type": "object"
+        },
+        "tg128": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pp512": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "header_sha256",
+        "flags",
+        "tg128",
+        "pp512",
+        "source"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "oref.card/v1"
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pcie_pageable_large_gb_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pcie_pageable_small_gb_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pcie_pinned_gb_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "peak_tflops": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ram_read_gb_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "vram_capacity_bytes": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "vram_gb_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "vram_reserved_bytes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pcie_pageable_large_gb_s",
+        "pcie_pageable_small_gb_s",
+        "pcie_pinned_gb_s",
+        "peak_tflops",
+        "ram_read_gb_s",
+        "vram_capacity_bytes",
+        "vram_gb_s",
+        "vram_reserved_bytes",
+        "source"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pcie_pageable_large_gb_s": {
+          "$ref": "#/$defs/origin"
+        },
+        "pcie_pageable_small_gb_s": {
+          "$ref": "#/$defs/origin"
+        },
+        "pcie_pinned_gb_s": {
+          "$ref": "#/$defs/origin"
+        },
+        "peak_tflops": {
+          "$ref": "#/$defs/origin"
+        },
+        "ram_read_gb_s": {
+          "$ref": "#/$defs/origin"
+        },
+        "vram_capacity_bytes": {
+          "$ref": "#/$defs/origin"
+        },
+        "vram_gb_s": {
+          "$ref": "#/$defs/origin"
+        },
+        "vram_reserved_bytes": {
+          "$ref": "#/$defs/origin"
+        }
+      },
+      "required": [
+        "pcie_pageable_large_gb_s",
+        "pcie_pageable_small_gb_s",
+        "pcie_pinned_gb_s",
+        "peak_tflops",
+        "ram_read_gb_s",
+        "vram_capacity_bytes",
+        "vram_gb_s",
+        "vram_reserved_bytes"
+      ]
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "card",
+    "provenance",
+    "observations"
+  ]
+}

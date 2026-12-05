@@ -1,0 +1,131 @@
+{
+  "$id": "oref.result/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ape_pct": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "excluded_from_headline": {
+      "type": "boolean"
+    },
+    "family": {
+      "type": "string"
+    },
+    "freeze_id": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "label": {
+      "enum": [
+        "measured_local",
+        "measured_community",
+        "calibrated",
+        "estimated",
+        "unsupported"
+      ]
+    },
+    "measured_tok_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "metric": {
+      "enum": [
+        "tg128",
+        "pp512"
+      ]
+    },
+    "predicted_tok_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "predictor": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "regime": {
+      "enum": [
+        "dense",
+        "static_offload",
+        "moe_cache"
+      ]
+    },
+    "row_id": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "oref.result/v1"
+    },
+    "signed_err_pct": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "split": {
+      "enum": [
+        "calibration",
+        "held_out"
+      ]
+    },
+    "status": {
+      "enum": [
+        "scored",
+        "unscored"
+      ]
+    }
+  },
+  "required": [
+    "ape_pct",
+    "excluded_from_headline",
+    "family",
+    "freeze_id",
+    "label",
+    "measured_tok_s",
+    "metric",
+    "predicted_tok_s",
+    "predictor",
+    "regime",
+    "row_id",
+    "schema",
+    "signed_err_pct",
+    "split",
+    "status"
+  ],
+  "title": "oref.result/v1",
+  "type": "object"
+}

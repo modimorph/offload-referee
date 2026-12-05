@@ -1,0 +1,20 @@
+[project]
+name = "oref-py"
+version = "0.1.0"
+description = "Python side of offload-referee: GGUF geometry, job runner, manifest builder, llmfit runner, fits and an independent score recompute"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "jsonschema==4.26.0"]
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["oref_py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

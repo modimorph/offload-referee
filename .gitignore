@@ -1,0 +1,14 @@
+.claude/settings.local.json
+.claude/sessions/
+.claude/conversations/
+CLAUDE.local.md
+.env
+*.key
+__pycache__/
+target/
+.venv/
+.pytest_cache/
+*.egg-info/
+predicted.jsonl
+measured.jsonl
+measured.jsonl.lock

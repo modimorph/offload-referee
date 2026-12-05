@@ -1,0 +1,18 @@
+{
+ "end_utc": "2026-12-05T12:04:40Z",
+ "exit_code": 0,
+ "freeze_id": "oref.fixture.demo",
+ "gate": {
+  "pre_gpu_util": 1.0,
+  "pre_mem_used_mib": 420.0
+ },
+ "gpu_name": "NVIDIA GeForce RTX 4090",
+ "job_id": "oref.fixture.demo.fx.moe30b.q4.ncmoe10.ctx4k.20261205T120400Z",
+ "row_id": "fx.moe30b.q4.ncmoe10.ctx4k",
+ "start_utc": "2026-12-05T12:04:00Z",
+ "vram": {
+  "shared_after_mib": 900.0,
+  "shared_before_mib": 100.0
+ },
+ "wall_s": 40.0
+}

@@ -1,0 +1,252 @@
+{
+  "$id": "oref.measurement/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "command": {
+      "type": "string"
+    },
+    "end_utc": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$",
+      "type": "string"
+    },
+    "engine": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "failure": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "flags": {
+      "additionalProperties": false,
+      "properties": {
+        "contaminated": {
+          "type": "boolean"
+        },
+        "cpu_quiet": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "failed": {
+          "type": "boolean"
+        },
+        "spill": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contaminated",
+        "failed",
+        "spill"
+      ],
+      "type": "object"
+    },
+    "freeze_id": {
+      "type": "string"
+    },
+    "freeze_sha": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "gpu": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "after_sm_clock_mhz": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "after_temp_c": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "after_throttle_reasons": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cuda": {
+              "type": "string"
+            },
+            "driver": {
+              "type": "string"
+            },
+            "gpu_name": {
+              "type": "string"
+            },
+            "mem_clock_mhz": {
+              "type": "integer"
+            },
+            "power_limit_w": {
+              "type": "number"
+            },
+            "pre_gpu_util": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "pre_mem_used_mib": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "shared_mem_used_mib": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "sm_clock_mhz": {
+              "type": "integer"
+            },
+            "temp_c": {
+              "type": "number"
+            },
+            "throttle_reasons": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "cuda",
+            "driver",
+            "gpu_name",
+            "mem_clock_mhz",
+            "power_limit_w",
+            "sm_clock_mhz",
+            "temp_c",
+            "throttle_reasons"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "iqr_tok_s": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "job_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "metric": {
+      "enum": [
+        "tg128",
+        "pp512"
+      ]
+    },
+    "raw_path": {
+      "type": "string"
+    },
+    "raw_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "reps": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "row_id": {
+      "type": "string"
+    },
+    "samples_tok_s": {
+      "items": {
+        "type": "number"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "oref.measurement/v1"
+    },
+    "sol_basis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sol_tok_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "start_utc": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$",
+      "type": "string"
+    },
+    "value_tok_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "warmup": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "command",
+    "end_utc",
+    "engine",
+    "flags",
+    "freeze_id",
+    "freeze_sha",
+    "job_id",
+    "metric",
+    "raw_path",
+    "raw_sha256",
+    "reps",
+    "row_id",
+    "schema",
+    "start_utc",
+    "value_tok_s",
+    "warmup"
+  ],
+  "title": "oref.measurement/v1",
+  "type": "object"
+}

@@ -1,0 +1,20 @@
+{
+ "schema": "oref.offload_params/v1",
+ "version": "0.1.0-prior",
+ "card": {
+  "vram_gb_s": 1008.0,
+  "ram_read_gb_s": 54.087,
+  "pcie_pageable_small_gb_s": 7.15,
+  "pcie_pageable_large_gb_s": 6.564,
+  "pcie_pinned_gb_s": 12.536,
+  "peak_tflops": 165.2,
+  "vram_capacity_bytes": 25757220864.0,
+  "vram_reserved_bytes": 1500000000.0,
+  "source": "vram 1008 GB/s and 165.2 TFLOP/s BF16 dense: NVIDIA Ada whitepaper; ram, pcie: measured on the reference host (Windows 11); capacity 24564 MiB; reserved: prior"
+ },
+ "decode": {"vram": 1.0, "gpu_layer_s": 0.0, "recurrent_layer_s": 0.0, "moe_layer_s": 0.0, "ram": 1.0, "sync_s": 0.0, "pcie": 1.0},
+ "prefill": {"flops": 1.0, "layer_s": 0.0, "expert_gemm_s": 0.0, "upload": 1.0, "upload_dense": 1.0},
+ "cache_alpha": 1.0,
+ "fitted_on": [],
+ "notes": ["pure roofline: every tier at its measured or spec bandwidth, no fitted term"]
+}

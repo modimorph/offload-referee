@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "oref.candidates/v1",
+  "$defs": {
+    "rates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tg128": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pp512": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "tg128",
+        "pp512"
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tg128": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pp512": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "tg128",
+        "pp512",
+        "source"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "regime": {
+          "enum": [
+            "static_offload",
+            "dense",
+            "moe_cache"
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "predicted": {
+          "$ref": "#/$defs/rates"
+        },
+        "predicted_resident_bytes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "measured": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observation"
+          }
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rank",
+        "regime",
+        "flags",
+        "predicted",
+        "predicted_resident_bytes",
+        "measured"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "oref.candidates/v1"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "header_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "predictor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "synthetic_inputs": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validated_accuracy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cache_validation": {
+      "const": "Cache-regime (moe_cache / --moe-cache-mib) predictions are NOT validated. The bundled predictors have no reliable cache term. Treat these rows as a rough ordering only and measure them."
+    },
+    "mmap_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidate"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "model",
+    "header_sha256",
+    "predictor",
+    "validated_accuracy",
+    "cache_validation",
+    "mmap_evidence",
+    "candidates"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "oref.card/v1",
+  "card": {
+    "pcie_pageable_large_gb_s": 6.564,
+    "pcie_pageable_small_gb_s": 7.15,
+    "pcie_pinned_gb_s": 12.536,
+    "peak_tflops": 165.2,
+    "ram_read_gb_s": 54.087,
+    "source": "vram 1008 GB/s and 165.2 TFLOP/s BF16 dense: NVIDIA Ada whitepaper; ram, pcie: measured on the reference host (Windows 11); capacity 24564 MiB; reserved: prior",
+    "vram_capacity_bytes": 25757220864.0,
+    "vram_gb_s": 1008.0,
+    "vram_reserved_bytes": 1500000000.0
+  },
+  "provenance": {
+    "pcie_pageable_large_gb_s": {
+      "kind": "measured",
+      "source": "reference host measurement, Windows 11: pcie_h2d_pageable_gbps_1gib",
+      "date": "2026-12-05T11:45:15Z"
+    },
+    "pcie_pageable_small_gb_s": {
+      "kind": "measured",
+      "source": "reference host measurement, Windows 11: pcie_h2d_pageable_gbps_1mib",
+      "date": "2026-12-05T11:45:15Z"
+    },
+    "pcie_pinned_gb_s": {
+      "kind": "measured",
+      "source": "reference host measurement, Windows 11: pcie_h2d_pinned_gbps_1gib",
+      "date": "2026-12-05T11:45:15Z"
+    },
+    "peak_tflops": {
+      "kind": "specification",
+      "source": "predictors/offload_budget-v1.json#card/peak_tflops",
+      "date": "2026-12-05T13:19:50Z"
+    },
+    "ram_read_gb_s": {
+      "kind": "measured",
+      "source": "reference host measurement, Windows 11: host_ram_read_gbps",
+      "date": "2026-12-05T11:23:34Z"
+    },
+    "vram_capacity_bytes": {
+      "kind": "reported",
+      "source": "predictors/offload_budget-v1.json#card/vram_capacity_bytes",
+      "date": "2026-12-05T13:19:50Z"
+    },
+    "vram_gb_s": {
+      "kind": "specification",
+      "source": "predictors/offload_budget-v1.json#card/vram_gb_s",
+      "date": "2026-12-05T13:19:50Z"
+    },
+    "vram_reserved_bytes": {
+      "kind": "prior",
+      "source": "predictors/offload_budget-v1.json#card/vram_reserved_bytes",
+      "date": "2026-12-05T13:19:50Z"
+    }
+  },
+  "observations": []
+}

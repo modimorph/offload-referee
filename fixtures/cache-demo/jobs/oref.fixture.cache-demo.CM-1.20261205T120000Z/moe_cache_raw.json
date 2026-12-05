@@ -1,0 +1,111 @@
+{
+ "schema": "oref.moe_cache_raw/v1",
+ "server_cmd": [
+  "llama-server",
+  "-m",
+  "C:\\models\\gguf\\FixMoE-30B-A3B-Q4_K_M.gguf",
+  "-ngl",
+  "99",
+  "-fa",
+  "on",
+  "-c",
+  "1024",
+  "-np",
+  "1",
+  "--n-cpu-moe",
+  "41",
+  "--moe-cache-mib",
+  "8192",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8095",
+  "-ot",
+  "per_layer_token_embd=CPU",
+  "-t",
+  "24",
+  "--moe-cache-cpu-share",
+  "0.00"
+ ],
+ "prompt_tokens": 512,
+ "n_predict": 128,
+ "load_s": 3.0,
+ "warmup": {
+  "wall_s": 9.778,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 512,
+   "prompt_ms": 5923.526,
+   "prompt_per_token_ms": 11.56938671875,
+   "prompt_per_second": 86.435,
+   "predicted_n": 128,
+   "predicted_ms": 3754.216,
+   "predicted_per_token_ms": 29.3298125,
+   "predicted_per_second": 34.095
+  },
+  "tokens_predicted": 128
+ },
+ "runs": [
+  {
+   "wall_s": 3.896,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 512,
+    "prompt_ms": 1382.103,
+    "prompt_per_token_ms": 2.699419921875,
+    "prompt_per_second": 370.45,
+    "predicted_n": 128,
+    "predicted_ms": 2414.092,
+    "predicted_per_token_ms": 18.86009375,
+    "predicted_per_second": 53.022
+   },
+   "tokens_predicted": 128
+  },
+  {
+   "wall_s": 3.641,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 512,
+    "prompt_ms": 1292.218,
+    "prompt_per_token_ms": 2.52386328125,
+    "prompt_per_second": 396.218,
+    "predicted_n": 128,
+    "predicted_ms": 2249.007,
+    "predicted_per_token_ms": 17.5703671875,
+    "predicted_per_second": 56.914
+   },
+   "tokens_predicted": 128
+  },
+  {
+   "wall_s": 3.638,
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 512,
+    "prompt_ms": 1316.649,
+    "prompt_per_token_ms": 2.571580078125,
+    "prompt_per_second": 388.866,
+    "predicted_n": 128,
+    "predicted_ms": 2220.988,
+    "predicted_per_token_ms": 17.35146875,
+    "predicted_per_second": 57.632
+   },
+   "tokens_predicted": 128
+  }
+ ],
+ "tg_ts": {
+  "samples": [
+   53.022,
+   56.914,
+   57.632
+  ],
+  "median": 56.914
+ },
+ "pp_ts": {
+  "samples": [
+   370.45,
+   396.218,
+   388.866
+  ],
+  "median": 388.866
+ }
+}

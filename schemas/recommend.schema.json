@@ -1,0 +1,142 @@
+{
+  "$id": "oref.recommend/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "best_row_id": {
+      "type": "string"
+    },
+    "ctx": {
+      "type": "integer"
+    },
+    "flags": {
+      "additionalProperties": false,
+      "properties": {
+        "batch": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ctx": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "extra": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "flash_attn": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "moe_cache_mib": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "n_cpu_moe": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "n_gpu_layers": {
+          "type": "integer"
+        },
+        "threads": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ubatch": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "ctx",
+        "n_gpu_layers"
+      ],
+      "type": "object"
+    },
+    "margin_pct": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "metric": {
+      "enum": [
+        "tg128",
+        "pp512"
+      ]
+    },
+    "model": {
+      "type": "string"
+    },
+    "n_candidates": {
+      "type": "integer"
+    },
+    "quant": {
+      "type": "string"
+    },
+    "regime": {
+      "enum": [
+        "dense",
+        "static_offload",
+        "moe_cache"
+      ]
+    },
+    "runner_up_row_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runner_up_tok_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "schema": {
+      "const": "oref.recommend/v1"
+    },
+    "separated": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "value_tok_s": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "best_row_id",
+    "ctx",
+    "flags",
+    "margin_pct",
+    "metric",
+    "model",
+    "n_candidates",
+    "quant",
+    "regime",
+    "runner_up_row_id",
+    "runner_up_tok_s",
+    "schema",
+    "separated",
+    "value_tok_s"
+  ],
+  "title": "oref.recommend/v1",
+  "type": "object"
+}
