@@ -80,3 +80,12 @@ def test_registered_predictor_files(registry):
     assert_valid(validator(registry, "candidates.schema.json"), load(FX / "expected-candidates.json"))
     for row in jsonl("expected-predict-budget.jsonl"):
         assert_valid(validator(registry, "prediction.schema.json"), row)
+
+
+def test_card_accepts_the_optional_cpu_thread_scale(registry):
+    card = load(ROOT / "cards/rtx4090.json")
+    card["card"]["cpu_thread_scale"] = {"t16P": 1.1, "t8": 1.05}
+    card["provenance"]["cpu_thread_scale"] = {"kind": "measured", "source": "own llama-bench thread sweep", "date": "2026-12-06"}
+    assert_valid(validator(registry, "card.schema.json"), card)
+    card["card"]["cpu_thread_scale"] = {"sixteen": 1.1}
+    assert list(validator(registry, "card.schema.json").iter_errors(card))

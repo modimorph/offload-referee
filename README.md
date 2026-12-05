@@ -55,13 +55,15 @@ cd python && uv run --locked pytest -q
 
 - [docs/REPRODUCE.md](docs/REPRODUCE.md): the full method on your own GPU, from GGUF to report.
 - [docs/INTERFACES.md](docs/INTERFACES.md): every command, file format, schema and exit code.
-- [docs/OFFLOAD-MODEL.md](docs/OFFLOAD-MODEL.md): the `offload_budget` predictor.
+- [docs/OFFLOAD-MODEL.md](docs/OFFLOAD-MODEL.md): the `offload_budget` predictor (v1, v2, v3).
+- [CHANGELOG.md](CHANGELOG.md): changes per release.
 - `schemas/`: JSON Schemas of every file.
 
 ## Limits
 
 - The bundled coefficients (`predictors/`) and card (`cards/rtx4090.json`) describe one RTX 4090 host on Windows 11 with llama.cpp b12977. On other hardware, write your own card and treat the predictions as a roofline estimate until you have measured them.
-- The expert-cache regime (`--moe-cache-mib`) is not validated. `oref recommend` labels cache rows as not reliable.
+- The expert-cache regime (`--moe-cache-mib`) is not validated. `oref recommend` labels cache rows as not reliable. `offload_budget@3` corrects the cache decode term; give it a routing trace (`--cache-replay`), because its accuracy without one is untested.
+- `card.cpu_thread_scale` is opt-in and empty in the bundled card. Fill it only with factors measured on your own host.
 - `python -m oref_py.run_jobs` detects VRAM spill only on Linux, where there is no shared GPU memory. On Windows, spill into shared memory is not detected.
 - The timestamp proves when the predictions existed, not that no one saw a measurement before. Freeze before you measure.
 - `oref` never starts GPU work itself. Run one GPU job at a time.

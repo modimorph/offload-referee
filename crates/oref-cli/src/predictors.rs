@@ -111,6 +111,12 @@ pub const REGISTRY: &[Entry] = &[
         uses_cache_replay: true,
         evaluate: budget_v2,
     },
+    Entry {
+        key: "offload_budget@3",
+        defaults: include_bytes!("../../../predictors/offload_budget-v3.json"),
+        uses_cache_replay: true,
+        evaluate: budget_v2,
+    },
 ];
 
 fn budget_v1(

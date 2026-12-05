@@ -52,8 +52,28 @@ pp512 = 512 / t_ub,   u = 1 - (1 - k/E)^512
 |---|---|
 | `offload_budget@1` | the formula above |
 | `offload_budget@2` | a CPU-expert tier (`card.cpu_expert_gb_s`) for static CPU experts; cache uploads and CPU-computed misses from a replayed routing trace (`--cache-replay`); an own constant for LFM2 short-conv layers |
+| `offload_budget@3` | v2 with a corrected `moe_cache` decode term (below); every other coefficient and feature is v2's |
 
-Coefficients: `predictors/offload_budget-v1.json` and `-v2.json`, fitted on one RTX 4090 host (Windows 11, llama.cpp b12977). The pure roofline priors are `data/offload/params-prior*.json`. Without `--cache-replay`, v2 falls back to the uniform hit rate and says so in the prediction note.
+Coefficients: `predictors/offload_budget-v1.json`, `-v2.json` and `-v3.json`, fitted on one RTX 4090 host (Windows 11, llama.cpp b12977). The pure roofline priors are `data/offload/params-prior*.json`. Without `--cache-replay`, v2 and v3 fall back to the uniform hit rate and say so in the prediction note.
+
+## v3 cache term
+
+v3 changes only the decode time of `moe_cache` rows. `offload_budget@2` output stays byte-identical (`crates/oref-cli/tests/offload_v3.rs` checks it against `fixtures/offload-rows/expected-predict-v2.jsonl`).
+
+- Cache misses: replayed upload bytes get their own coefficient `decode.cache_pcie`. VRAM spill keeps `decode.pcie`.
+- Host-op islands: some architectures keep small expert ops in host memory, so a cached layer runs part of its work on the CPU at batch 1. `cache_islands` = sum over cached layers of max(host expert ops, 1 if `--moe-cache-cpu-share` > 0). gpt-oss has 3 host expert ops (expert biases); other architectures have 0. Each island costs `decode.cache_island_s`.
+
+```
+t_tok(v3) = t_tok(v2 without the cache upload term)
+          + c_cache_pcie * B_up / BW_pcie_pageable
+          + c_island * cache_islands
+```
+
+Fit: `python -m oref_py.offload_fit_v3` keeps the v2 coefficients and fits the two cache coefficients by least squares on the relative decode-time residual of share-0 cache rows. The rows should come with routing traces, so that the hit rate is replayed and the fit sees only the time per miss and per island.
+
+## CPU thread scale (opt-in)
+
+`card.cpu_thread_scale` maps a thread tag to a factor on the CPU-expert rate of v2 and v3: `t<threads>`, plus `P` when the row pins threads with `-C`/`--cpu-mask` and `--cpu-strict 1`. Missing tags use 1.0, and the bundled card sets no factor. Measure the factors on your own host with your own thread and mask flags: the best setting depends on the CPU's core layout.
 
 ## llama.cpp semantics used
 
@@ -70,5 +90,5 @@ Coefficients: `predictors/offload_budget-v1.json` and `-v2.json`, fitted on one 
 
 - Tier times add; llama.cpp waits for each CPU layer before the next GPU layer, so there is no overlap term in v1.
 - `k/E` assumes the average token reads `k` distinct experts per layer of equal size.
-- The cache hit rate ignores routing skew unless a replayed trace is given. The cache regime is not validated.
+- The cache hit rate ignores routing skew unless a replayed trace is given. The cache regime is not validated. The v3 cache coefficients were fitted with replayed hit rates; their accuracy without a trace is untested.
 - The coefficients describe one host. On other hardware, refit them or treat the predictions as a roofline estimate.

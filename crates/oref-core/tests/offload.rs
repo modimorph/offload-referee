@@ -12,6 +12,7 @@ fn card() -> Card {
         vram_capacity_bytes: 100e9,
         vram_reserved_bytes: 0.0,
         cpu_expert_gb_s: None,
+        cpu_thread_scale: None,
         source: "test".into(),
     }
 }
@@ -21,7 +22,7 @@ fn params(sync_s: f64, alpha: f64) -> Params {
         schema: PARAMS_SCHEMA.into(),
         version: "test".into(),
         card: card(),
-        decode: DecodeCoef { vram: 1.0, gpu_layer_s: 0.0, recurrent_layer_s: 0.0, moe_layer_s: 0.0, ram: 1.0, sync_s, pcie: 1.0, conv_layer_s: None, cpu_expert: None },
+        decode: DecodeCoef { vram: 1.0, gpu_layer_s: 0.0, recurrent_layer_s: 0.0, moe_layer_s: 0.0, ram: 1.0, sync_s, pcie: 1.0, conv_layer_s: None, cpu_expert: None, cache_pcie: None, cache_island_s: None },
         prefill: PrefillCoef { flops: 1.0, layer_s: 0.0, expert_gemm_s: 0.0, upload: 1.0, upload_dense: 1.0 },
         cache_alpha: alpha,
         fitted_on: vec![],

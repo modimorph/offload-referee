@@ -1,4 +1,4 @@
-use crate::types::{Metric, Regime, Row};
+use crate::types::{Flags, Metric, Regime, Row};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -66,7 +66,20 @@ pub struct Card {
     pub vram_reserved_bytes: f64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cpu_expert_gb_s: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cpu_thread_scale: Option<BTreeMap<String, f64>>,
     pub source: String,
+}
+
+pub fn thread_tag(flags: &Flags) -> String {
+    let ex = &flags.extra;
+    let after = |k: &str| ex.iter().position(|x| x == k).and_then(|i| ex.get(i + 1)).map(|v| v.as_str());
+    let pinned = after("-C").or(after("--cpu-mask")).is_some() && after("--cpu-strict") == Some("1");
+    format!("t{}{}", flags.threads.unwrap_or(24), if pinned { "P" } else { "" })
+}
+
+pub fn thread_scale(c: &Card, flags: &Flags) -> f64 {
+    c.cpu_thread_scale.as_ref().and_then(|m| m.get(&thread_tag(flags)).copied()).unwrap_or(1.0)
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -83,6 +96,10 @@ pub struct DecodeCoef {
     pub conv_layer_s: Option<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cpu_expert: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cache_pcie: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cache_island_s: Option<f64>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -132,6 +149,14 @@ pub struct DecodeFeatures {
     pub cpu_expert_s: f64,
     #[serde(default)]
     pub cache_cpu_s: f64,
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub cache_up_s: f64,
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub cache_islands: f64,
+}
+
+fn is_zero(v: &f64) -> bool {
+    *v == 0.0
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -197,6 +222,28 @@ pub fn depth_of(row: &Row) -> Result<u64, String> {
             .and_then(|v| v.parse::<u64>().ok())
             .ok_or_else(|| format!("{}: -d needs an integer", row.row_id)),
     }
+}
+
+pub fn cache_share_of(row: &Row) -> Result<f64, String> {
+    let ex = &row.flags.extra;
+    match ex.iter().position(|a| a == "--moe-cache-cpu-share") {
+        None => Ok(0.0),
+        Some(i) => ex
+            .get(i + 1)
+            .and_then(|v| v.parse::<f64>().ok())
+            .ok_or_else(|| format!("{}: --moe-cache-cpu-share needs a number", row.row_id)),
+    }
+}
+
+pub fn expert_host_ops(g: &Geometry) -> u64 {
+    match g.arch.as_str() {
+        "gpt-oss" => 3,
+        _ => 0,
+    }
+}
+
+pub fn cache_islands_per_layer(g: &Geometry, share: f64) -> u64 {
+    expert_host_ops(g).max(u64::from(share > 0.0))
 }
 
 pub fn attention_layout(g: &Geometry) -> Vec<Attn> {
@@ -297,6 +344,13 @@ pub fn features(row: &Row, g: &Geometry, p: &Params, replay: Option<&CacheReplay
         _ => 0.0,
     };
     let split_cpu_tier = p.decode.cpu_expert.is_some();
+    let split_cache = p.decode.cache_pcie.is_some() || p.decode.cache_island_s.is_some();
+    let islands_per_layer = if split_cache && row.regime == Regime::MoeCache {
+        cache_islands_per_layer(g, cache_share_of(row)?) as f64
+    } else {
+        0.0
+    };
+    let mut cache_islands = 0.0;
     let split_conv = p.decode.conv_layer_s.is_some() && is_conv_arch(g);
     let replay = replay.filter(|_| row.regime == Regime::MoeCache);
     let mut b_cpu_exp = 0.0;
@@ -348,6 +402,7 @@ pub fn features(row: &Row, g: &Geometry, p: &Params, replay: Option<&CacheReplay
             if row.regime == Regime::MoeCache {
                 b_vram += active_exp;
                 syncs += 1.0;
+                cache_islands += islands_per_layer;
                 cache_w += l.expert_bytes as f64;
                 cache_active += active_exp;
             } else if split_cpu_tier {
@@ -379,7 +434,7 @@ pub fn features(row: &Row, g: &Geometry, p: &Params, replay: Option<&CacheReplay
         None => (cache_hit.map(|h| (1.0 - h) * cache_active).unwrap_or(0.0), cache_hit),
     };
     let cache_source = cache_ratio.map(|_| if replay.is_some() { "replay".to_string() } else { "uniform".to_string() });
-    let cpu_exp_bw = c.cpu_expert_gb_s.unwrap_or(c.ram_read_gb_s);
+    let cpu_exp_bw = c.cpu_expert_gb_s.unwrap_or(c.ram_read_gb_s) * thread_scale(c, &row.flags);
     let capacity = c.vram_capacity_bytes - c.vram_reserved_bytes;
     let spill_resident = (resident - capacity).max(0.0);
     let b_spill = if resident > 0.0 { b_vram * spill_resident / resident } else { 0.0 };
@@ -391,10 +446,12 @@ pub fn features(row: &Row, g: &Geometry, p: &Params, replay: Option<&CacheReplay
         gpu_moe_layers: gpu_moe,
         ram_s: b_ram / (c.ram_read_gb_s * gb),
         syncs,
-        pcie_s: b_up / (c.pcie_pageable_small_gb_s * gb) + b_spill / (c.pcie_pinned_gb_s * gb),
+        pcie_s: if split_cache { 0.0 } else { b_up / (c.pcie_pageable_small_gb_s * gb) } + b_spill / (c.pcie_pinned_gb_s * gb),
         gpu_conv_layers: gpu_conv,
         cpu_expert_s: b_cpu_exp / (cpu_exp_bw * gb),
         cache_cpu_s: replay.map(|r| r.cpu_bytes_per_token).unwrap_or(0.0) / (cpu_exp_bw * gb),
+        cache_up_s: if split_cache { b_up / (c.pcie_pageable_small_gb_s * gb) } else { 0.0 },
+        cache_islands,
     };
     let prefill = PrefillFeatures {
         flops_s: (flops_mm + flops_attn) / (c.peak_tflops * 1e12),
@@ -435,7 +492,8 @@ pub fn decode_seconds(f: &DecodeFeatures, c: &DecodeCoef) -> f64 {
 
 pub fn decode_seconds_mode(f: &DecodeFeatures, c: &DecodeCoef, overlap: bool) -> f64 {
     let cpu_coef = c.cpu_expert.unwrap_or(0.0);
-    let (up, cache_cpu) = (c.pcie * f.pcie_s, cpu_coef * f.cache_cpu_s);
+    let up = c.pcie * f.pcie_s + c.cache_pcie.unwrap_or(0.0) * f.cache_up_s;
+    let cache_cpu = cpu_coef * f.cache_cpu_s;
     let miss_paths = if overlap { up.max(cache_cpu) } else { up + cache_cpu };
     c.vram * f.vram_s
         + c.gpu_layer_s * f.gpu_layers
@@ -446,6 +504,7 @@ pub fn decode_seconds_mode(f: &DecodeFeatures, c: &DecodeCoef, overlap: bool) ->
         + miss_paths
         + c.conv_layer_s.unwrap_or(0.0) * f.gpu_conv_layers
         + cpu_coef * f.cpu_expert_s
+        + c.cache_island_s.unwrap_or(0.0) * f.cache_islands
 }
 
 pub fn prefill_seconds(f: &PrefillFeatures, c: &PrefillCoef) -> f64 {
@@ -492,6 +551,8 @@ pub fn validate_params(p: &Params) -> Result<(), String> {
         d.conv_layer_s.unwrap_or(0.0),
         d.cpu_expert.unwrap_or(0.0),
         c.cpu_expert_gb_s.unwrap_or(1.0),
+        d.cache_pcie.unwrap_or(0.0),
+        d.cache_island_s.unwrap_or(0.0),
     ];
     if coefs.iter().any(|v| !(v.is_finite() && *v >= 0.0)) {
         return Err("coefficients and cache_alpha must be finite and not negative".into());

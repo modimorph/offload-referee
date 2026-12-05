@@ -160,6 +160,20 @@
           "type": "number",
           "minimum": 0
         },
+        "cpu_expert_gb_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cpu_thread_scale": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "propertyNames": {
+            "pattern": "^t[0-9]+P?$"
+          }
+        },
         "source": {
           "type": "string",
           "minLength": 1
@@ -203,6 +217,12 @@
           "$ref": "#/$defs/origin"
         },
         "vram_reserved_bytes": {
+          "$ref": "#/$defs/origin"
+        },
+        "cpu_expert_gb_s": {
+          "$ref": "#/$defs/origin"
+        },
+        "cpu_thread_scale": {
           "$ref": "#/$defs/origin"
         }
       },

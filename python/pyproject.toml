@@ -1,6 +1,6 @@
 [project]
 name = "oref-py"
-version = "0.1.0"
+version = "0.2.0"
 description = "Python side of offload-referee: GGUF geometry, job runner, manifest builder, llmfit runner, fits and an independent score recompute"
 requires-python = ">=3.10"
 license = "MIT"

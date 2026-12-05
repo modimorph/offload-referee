@@ -36,8 +36,27 @@ def depth(row):
     return int(ex[ex.index("-d") + 1]) if "-d" in ex else 0
 
 
+def host_ops(g):
+    return 3 if g["arch"] == "gpt-oss" else 0
+
+
+def share_of(row):
+    ex = row["flags"].get("extra") or []
+    return float(ex[ex.index("--moe-cache-cpu-share") + 1]) if "--moe-cache-cpu-share" in ex else 0.0
+
+
+def thread_tag(row):
+    ex = row["flags"].get("extra") or []
+    after = lambda k: ex[ex.index(k) + 1] if k in ex and ex.index(k) + 1 < len(ex) else None
+    pinned = (after("-C") or after("--cpu-mask")) is not None and after("--cpu-strict") == "1"
+    return f"t{row['flags'].get('threads') or 24}{'P' if pinned else ''}"
+
+
 def decode_seconds(row, g, p, replay=None, overlap=False):
     card, co = p["card"], p["decode"]
+    split_cache = co.get("cache_pcie") is not None or co.get("cache_island_s") is not None
+    islands_per_layer = max(host_ops(g), 1 if share_of(row) > 0 else 0) if split_cache and row["regime"] == "moe_cache" else 0
+    islands = 0
     n = len(g["layers"])
     ngl = row["flags"]["n_gpu_layers"]
     ncm = row["flags"].get("n_cpu_moe") or 0
@@ -73,6 +92,7 @@ def decode_seconds(row, g, p, replay=None, overlap=False):
             if cache:
                 vram += act
                 syncs += 1
+                islands += islands_per_layer
                 cache_w += l["expert_bytes"]
                 cache_active += act
             else:
@@ -100,13 +120,15 @@ def decode_seconds(row, g, p, replay=None, overlap=False):
     gb = 1e9
     t = co["vram"] * vram / (card["vram_gb_s"] * gb)
     t += co["gpu_layer_s"] * n_gpu + co["recurrent_layer_s"] * n_rec + co["moe_layer_s"] * n_moe
-    cpu_bw = (card.get("cpu_expert_gb_s") or card["ram_read_gb_s"]) * gb
+    cpu_bw = (card.get("cpu_expert_gb_s") or card["ram_read_gb_s"]) * gb * (card.get("cpu_thread_scale") or {}).get(thread_tag(row), 1.0)
     cpu_co = co.get("cpu_expert") or 0.0
-    up_t = co["pcie"] * up / (card["pcie_pageable_small_gb_s"] * gb)
+    up_co = co["cache_pcie"] if split_cache else co["pcie"]
+    up_t = (up_co or 0.0) * up / (card["pcie_pageable_small_gb_s"] * gb)
     cpu_t = cpu_co * cache_cpu / cpu_bw
     t += co["ram"] * ram / (card["ram_read_gb_s"] * gb) + co["sync_s"] * syncs + (max(up_t, cpu_t) if overlap else up_t + cpu_t)
     t += (co.get("conv_layer_s") or 0.0) * n_conv
     t += cpu_co * cpu_exp / cpu_bw
+    t += (co.get("cache_island_s") or 0.0) * islands
     return t
 
 

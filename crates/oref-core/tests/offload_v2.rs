@@ -12,6 +12,7 @@ fn card() -> Card {
         vram_capacity_bytes: 100e9,
         vram_reserved_bytes: 0.0,
         cpu_expert_gb_s: Some(25.0),
+        cpu_thread_scale: None,
         source: "test".into(),
     }
 }
@@ -21,7 +22,7 @@ fn params(sync_s: f64, alpha: f64) -> Params {
         schema: PARAMS_SCHEMA.into(),
         version: "test".into(),
         card: card(),
-        decode: DecodeCoef { vram: 1.0, gpu_layer_s: 0.0, recurrent_layer_s: 0.0, moe_layer_s: 0.0, ram: 1.0, sync_s, pcie: 1.0, conv_layer_s: Some(20e-6), cpu_expert: Some(1.0) },
+        decode: DecodeCoef { vram: 1.0, gpu_layer_s: 0.0, recurrent_layer_s: 0.0, moe_layer_s: 0.0, ram: 1.0, sync_s, pcie: 1.0, conv_layer_s: Some(20e-6), cpu_expert: Some(1.0), cache_pcie: None, cache_island_s: None },
         prefill: PrefillCoef { flops: 1.0, layer_s: 0.0, expert_gemm_s: 0.0, upload: 1.0, upload_dense: 1.0 },
         cache_alpha: alpha,
         fitted_on: vec![],
@@ -141,4 +142,34 @@ fn v2_lfm2_short_conv_layers_cost_the_conv_constant_not_the_recurrent_one() {
     assert_eq!(f.decode.gpu_conv_layers, 2.0);
     assert_eq!(f.decode.gpu_recurrent_layers, 0.0);
     close(tok_s(&f, &p, Metric::Tg128).unwrap(), 877.1929824561403);
+}
+
+#[test]
+fn thread_tag_reads_threads_and_a_strict_mask() {
+    let mut r = row(Regime::StaticOffload, 99, Some(1), None, &[]);
+    assert_eq!(thread_tag(&r.flags), "t24");
+    r.flags.threads = Some(8);
+    assert_eq!(thread_tag(&r.flags), "t8");
+    r.flags.threads = Some(16);
+    r.flags.extra = ["-C", "0xFF", "--cpu-strict", "1"].iter().map(|s| s.to_string()).collect();
+    assert_eq!(thread_tag(&r.flags), "t16P");
+    r.flags.extra = ["-C", "0xFF"].iter().map(|s| s.to_string()).collect();
+    assert_eq!(thread_tag(&r.flags), "t16");
+}
+
+#[test]
+fn thread_scale_speeds_only_the_cpu_expert_tier_of_the_tagged_row() {
+    let base = params(10e-6, 1.0);
+    let mut p = params(10e-6, 1.0);
+    p.card.cpu_thread_scale = Some([("t16P".to_string(), 2.0)].into_iter().collect());
+    let mut r = row(Regime::StaticOffload, 99, Some(1), None, &["-C", "0xFF", "--cpu-strict", "1"]);
+    r.flags.threads = Some(16);
+    let f0 = features(&r, &moe_geom(3_200_000_000), &base, None).unwrap();
+    let f1 = features(&r, &moe_geom(3_200_000_000), &p, None).unwrap();
+    close(f1.decode.cpu_expert_s, f0.decode.cpu_expert_s / 2.0);
+    close(f1.decode.vram_s, f0.decode.vram_s);
+    let plain = row(Regime::StaticOffload, 99, Some(1), None, &[]);
+    let g0 = features(&plain, &moe_geom(3_200_000_000), &base, None).unwrap();
+    let g1 = features(&plain, &moe_geom(3_200_000_000), &p, None).unwrap();
+    assert_eq!(g0.decode, g1.decode);
 }
